@@ -52,7 +52,7 @@ scripts = [
     # INVALID TOML
     {
         pwsh = "git tag (Get-Content VERSION)",
-        *    = "git tag (cat VERSION)"
+        '*'    = "git tag (cat VERSION)"
     },
     "git push --tags",
     "gh release create --verify-tag"
