@@ -18,7 +18,7 @@ command.lint    = "npx eslint"
 command.parcel  = "npx parcel"
 [command.serve]
 execution = "parallel"
-steps   = [
+steps     = [
     "parcel client/index.html",
     "node backend/index.js"
 ]
