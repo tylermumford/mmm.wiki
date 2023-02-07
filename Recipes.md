@@ -18,7 +18,7 @@ command.lint    = "npx eslint"
 command.parcel  = "npx parcel"
 [command.serve]
 execution = "parallel"
-scripts   = [
+steps   = [
     "parcel client/index.html",
     "node backend/index.js"
 ]
@@ -32,12 +32,12 @@ version = "0.1"
 # This defines a three-step script.
 # The first step runs differently if pwsh is installed.
 # "SHELL" refers to the SHELL environment variable.
-[[command.release.script]]
+[[command.release.steps]]
 SHELL = "git tag (cat VERSION)"
 pwsh  = "git tag (Get-Content VERSION)"
-[[command.release.script]]
+[[command.release.steps]]
 SHELL = "git push --tags"
-[[command.release.script]]
+[[command.release.steps]]
 SHELL = "gh release create --verify-tag"
 ```
 
@@ -48,7 +48,7 @@ version = "0.1"
 default-shell = "zsh"
 
 [command.release]
-scripts = [
+steps = [
     # INVALID TOML
     {
         pwsh = "git tag (Get-Content VERSION)",
