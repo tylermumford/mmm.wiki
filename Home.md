@@ -6,4 +6,4 @@ The mmm project is (an idea for) a project command organizer. It's like Make, bu
 
 ## Documentation
 
-[link](/link)
+[link](./link)
