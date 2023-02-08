@@ -1,6 +1,6 @@
 Because mmm runs commands, it can do anything commands can do. Here are some ideas to get you started.
 
-## Basic Go project
+# Basic Go project
 
 ```toml
 version = "0.1"
@@ -9,13 +9,13 @@ command.test  = "go test"
 command.run   = "go run ."
 ```
 
-## Node backend and SPA frontend
+# Node backend and SPA frontend
 
 ```toml
 version = "0.1"
 command.install = "npm install"
 command.lint    = "npx eslint"
-command.parcel  = "npx parcel"
+command.build   = "npx parcel build"
 [command.serve]
 execution = "parallel"
 steps     = [
@@ -24,7 +24,7 @@ steps     = [
 ]
 ```
 
-## Multi-shell adaptation
+# Multi-shell adaptation
 
 ```toml
 version = "0.1"
@@ -58,3 +58,27 @@ steps = [
     "gh release create --verify-tag"
 ]
 ```
+
+# Command prerequisites
+
+```toml
+version = "0.1"
+command.clean   = "git clean -f"
+command.install = "npm install"
+[command.build]
+depends_on = ["clean", "install"]
+steps = "npx parcel build"
+```
+
+# Multi-line string
+
+```toml
+version = "0.1"
+command.tar = """
+(cd backend && go build)
+(cd frontend && parcel build)
+tar -czf release.tar.gz backend/backend frontend/dist
+"""
+```
+
+Since the configuration is written in TOML, you can just write multi-line strings directly in the file.
