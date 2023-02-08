@@ -24,6 +24,7 @@ This page is a record of decisions and assumptions for mmm.
 - Telemetry
 - Plugins/extensions (would need lots of user feedback first)
 - Support for "if input files haven't changed, skip this command" (mixed feelings; this might be in scope)
+- Support for "only run this command if a certain Git branch is checked out" (could create a recipe for this idea)
 
 # Decisions
 
