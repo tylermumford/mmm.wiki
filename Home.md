@@ -60,3 +60,35 @@ mmm --version
 When running commands, mmm will set the current directory to the directory that contains `mmm.toml`.
 
 ## mmm.toml config
+
+```toml
+# The version key indicates which version of mmm.toml features are supported
+# Breaking changes increment the major version number
+# Non-breaking changes increment the minor version number
+version = "0.1"
+
+# The simplest form of a command is a string
+# This defines the command "build"
+command.build = "ng build"
+
+# TOML makes multi-line strings easy
+command.generate = '''
+go get
+go generate
+'''
+
+# If a command always runs other commands first, it can do so
+# with the depends_on key
+[command.cicd]
+depends_on = ["lint", "build", "test"]
+steps = '''
+git tag $BUILD_NUMBER
+git push --tags
+echo "CI/CD complete"
+'''
+
+# To run some commands concurrently, use the execution key
+[command.lint]
+execution = "parallel"  # Run this command's steps in parallel (steps must be given as an array)
+steps     = ["eslint", "go vet"]
+```
