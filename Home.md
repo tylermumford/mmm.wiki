@@ -46,6 +46,15 @@ mmm
 
 # Run the "build" command from mmm.toml
 mmm build
+
+# Validate mmm.toml
+mmm --validate
+
+# Show the graph of commands and their prerequisites
+mmm --graph
+
+# Show the version of mmm
+mmm --version
 ```
 
 When running commands, mmm will set the current directory to the directory that contains `mmm.toml`.
